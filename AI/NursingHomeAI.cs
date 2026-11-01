@@ -933,6 +933,15 @@ namespace CimCareMod.AI
             while (citizenUnitIndex != 0)
             {
                 uint nextCitizenUnitIndex = citizenManager.m_units.m_buffer[citizenUnitIndex].m_nextUnit;
+
+                // If the unit is marked as a home, change it to a nursing home
+                if ((citizenManager.m_units.m_buffer[citizenUnitIndex].m_flags & CitizenUnit.Flags.Home) != CitizenUnit.Flags.None)
+                {
+                    citizenManager.m_units.m_buffer[citizenUnitIndex].m_flags &= ~CitizenUnit.Flags.Home;
+                    citizenManager.m_units.m_buffer[citizenUnitIndex].m_flags |= (CitizenUnit.Flags)CimCareFlags.NursingHome;
+                }
+
+                // Count the number of rooms that are marked as nursing home rooms
                 if ((citizenManager.m_units.m_buffer[citizenUnitIndex].m_flags & (CitizenUnit.Flags)CimCareFlags.NursingHome) != CitizenUnit.Flags.None)
                 {
                     numRoomsFound++;

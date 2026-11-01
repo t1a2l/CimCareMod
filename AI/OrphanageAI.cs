@@ -964,6 +964,15 @@ namespace CimCareMod.AI
             while ((int)citizenUnitIndex != 0)
             {
                 uint nextCitizenUnitIndex = citizenManager.m_units.m_buffer[citizenUnitIndex].m_nextUnit;
+
+                // If the unit is marked as a home, change it to an orphanage
+                if ((citizenManager.m_units.m_buffer[citizenUnitIndex].m_flags & CitizenUnit.Flags.Home) != CitizenUnit.Flags.None)
+                {
+                    citizenManager.m_units.m_buffer[citizenUnitIndex].m_flags &= ~CitizenUnit.Flags.Home;
+                    citizenManager.m_units.m_buffer[citizenUnitIndex].m_flags |= (CitizenUnit.Flags)CimCareFlags.Orphanage;
+                }
+
+                // Count the number of rooms that are marked as orphanage rooms
                 if ((citizenManager.m_units.m_buffer[citizenUnitIndex].m_flags & (CitizenUnit.Flags)CimCareFlags.Orphanage) != CitizenUnit.Flags.None)
                 {
                     numRoomsFound++;
