@@ -172,7 +172,6 @@ namespace CimCareMod.Utils
                     citizen.RemoveFromUnits(citizenID, instance.m_buildings.m_buffer[citizen.m_homeBuilding].m_citizenUnits, flags);
                     citizen.m_homeBuilding = 0;
                 }
-                
             }
             if (unitID != 0)
             {
