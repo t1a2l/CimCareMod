@@ -62,8 +62,7 @@ namespace CimCareMod.HarmonyPatches
                 offer.Amount = 1;
 
                 // Half the time request Eldercare/Childcare services instead of using a Hospital if the citizen isnt too sick
-                if (Singleton<SimulationManager>.instance.m_randomizer.Int32(2u) == 0 && 
-                    RequestEldercareChildcareService(citizenID, offer))
+                if (Singleton<SimulationManager>.instance.m_randomizer.Int32(2u) == 0 && RequestEldercareChildcareService(citizenID, offer))
                 {
                     return true; // offer sent
                 }
