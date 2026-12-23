@@ -322,6 +322,13 @@ namespace CimCareMod.Managers
 
             // create an array of orphans to move out of the orphanage
             CitizenUnit orphanageRoom = citizenManager.m_units.m_buffer[orphanageRoomId];
+
+            // the room may have been released and reused by another building since it was found
+            if ((orphanageRoom.m_flags & (CitizenUnit.Flags)CimCareFlags.Orphanage) == CitizenUnit.Flags.None)
+            {
+                return GetOrphanesRoomInternal(--numAttempts);
+            }
+
             uint[] orphanage_room = [0, 0, 0, 0, 0];
             for (int i = 0; i < 5; i++)
             {
@@ -447,11 +454,6 @@ namespace CimCareMod.Managers
 
         private bool IsMovingOut(uint citizenId)
         {
-            if (!IsChildOrTeen(citizenId))
-            {
-                return true;
-            }
-
             ushort homeBuildingId = citizenManager.m_citizens.m_buffer[citizenId].m_homeBuilding;
 
             if (homeBuildingId == 0)
@@ -471,7 +473,7 @@ namespace CimCareMod.Managers
                 return false;
             }
 
-            // if this child or teen is living in an orphanage we should check the entire room
+            // only someone living in an orphanage can move out of it, we should check the entire room
             if (homeBuilding.Info.m_buildingAI is OrphanageAI)
             {
                 return true;

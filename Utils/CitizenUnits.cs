@@ -154,7 +154,7 @@ namespace CimCareMod.Utils
 
         public static void SetHome(uint citizenID, ushort buildingID, uint unitID, string state, CitizenUnit.Flags flag)
         {
-            var citizen = Singleton<CitizenManager>.instance.m_citizens.m_buffer[citizenID];
+            ref Citizen citizen = ref Singleton<CitizenManager>.instance.m_citizens.m_buffer[citizenID];
             CitizenUnit.Flags flags = CitizenUnit.Flags.None;
             if (citizen.m_homeBuilding != 0)
             {

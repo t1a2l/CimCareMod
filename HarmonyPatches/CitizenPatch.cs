@@ -10,7 +10,7 @@ namespace CimCareMod.HarmonyPatches
     {
         [HarmonyPatch(typeof(Citizen), "SetHome")]
         [HarmonyPrefix]
-        public static bool SetHome(Citizen __instance, uint citizenID, ushort buildingID, uint unitID)
+        public static bool SetHome(ref Citizen __instance, uint citizenID, ushort buildingID, uint unitID)
         {
             if (__instance.m_homeBuilding != 0)
             {
@@ -49,13 +49,8 @@ namespace CimCareMod.HarmonyPatches
             }
             if (unitID != 0)
             {
-                BuildingManager instance2 = Singleton<BuildingManager>.instance;
-                CitizenManager instance3 = Singleton<CitizenManager>.instance;
-                if (__instance.AddToUnit(citizenID, ref instance3.m_units.m_buffer[unitID]))
-                {
-                    __instance.m_homeBuilding = instance3.m_units.m_buffer[unitID].m_building;
-                    __instance.WealthLevel = Citizen.GetWealthLevel(instance2.m_buildings.m_buffer[__instance.m_homeBuilding].Info.m_class.m_level);
-                }
+                // the game's own method handles a specific unit the same way for every building
+                return true;
             }
             else if (buildingID != 0)
             {

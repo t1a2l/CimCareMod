@@ -9,7 +9,7 @@ namespace CimCareMod.HarmonyPatches
     {
         [HarmonyPatch(typeof(CitizenUnit), "SetBuildingAfterLoading")]
         [HarmonyPrefix]
-        public static bool SetBuildingAfterLoading(CitizenUnit __instance, uint unitID, ushort building, uint version)
+        public static bool SetBuildingAfterLoading(ref CitizenUnit __instance, uint unitID, ushort building, uint version)
         {
             Citizen[] buffer = Singleton<CitizenManager>.instance.m_citizens.m_buffer;
             __instance.m_building = building;
