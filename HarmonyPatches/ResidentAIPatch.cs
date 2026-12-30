@@ -8,13 +8,19 @@ namespace CimCareMod.HarmonyPatches
     [HarmonyPatch(typeof(ResidentAI))]
     public static class ResidentAIPatch
     {
-        // dont allow pets
+        // dont allow pets for nursing home and orphanage residents, the resident itself still has to spawn
         [HarmonyPatch(typeof(ResidentAI), "Spawn")]
         [HarmonyPrefix]
         public static bool Spawn(ResidentAI __instance, ushort instanceID, ref CitizenInstance data)
         {
             if (BlockAnimalSpawn(data.m_citizen))
             {
+                // same as the base game method, without the part that creates the pet
+                if ((data.m_flags & CitizenInstance.Flags.Character) == CitizenInstance.Flags.None)
+                {
+                    data.Spawn(instanceID);
+                }
+
                 return false;
             }
             return true;
