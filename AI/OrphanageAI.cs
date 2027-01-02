@@ -1096,7 +1096,6 @@ namespace CimCareMod.AI
             {
                 citizenManager.m_citizens.m_buffer[citizen].m_workBuilding = 0;
             }
-            citizenManager.m_citizens.m_buffer[citizen].m_vehicle = 0;
         }
 
     }
